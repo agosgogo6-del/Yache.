@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yache — Hogar & Tecnología</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f0f4;
+  --bg2:#ede8f0;
+  --teal:#0F6E56;
+  --teal2:#085041;
+  --teal-light:#9FE1CB;
+  --pink:#D4537E;
+  --pink-light:#F4C0D1;
+  --sky:#378ADD;
+  --sky-light:#B5D4F4;
+  --text:#1a1a2e;
+  --muted:#6b6b80;
+  --white:#ffffff;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+
+/* NAV */
+nav{background:var(--bg2);border-bottom:1px solid var(--pink-light);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo-text{font-size:21px;font-weight:600;color:var(--teal);letter-spacing:3px}
+.logo-text span{color:var(--pink)}
+.logo-sub{font-size:10px;color:var(--muted);letter-spacing:2px}
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-link{font-size:13px;color:var(--muted);cursor:pointer;text-decoration:none}
+.nav-link:hover{color:var(--teal)}
+.cart-btn{background:var(--teal);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;position:relative}
+.cart-badge{background:var(--pink);color:#fff;border-radius:50%;width:18px;height:18px;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;position:absolute;top:-6px;right:-6px}
+
+/* HERO */
+.hero{background:var(--bg2);padding:48px 20px 36px;border-bottom:1px solid var(--pink-light)}
+.hero-tag{display:inline-block;background:var(--pink-light);color:#72243e;font-size:11px;padding:4px 14px;border-radius:999px;margin-bottom:12px;letter-spacing:.5px}
+.hero-h1{font-size:30px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:10px}
+.hero-h1 span{color:var(--teal)}
+.hero-p{font-size:14px;color:var(--muted);max-width:460px;line-height:1.7;margin-bottom:20px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-primary{background:var(--teal);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn-primary:hover{background:var(--teal2)}
+.btn-outline{background:transparent;color:var(--pink);border:1.5px solid var(--pink-light);border-radius:8px;padding:9px 20px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn-outline:hover{background:var(--pink-light)}
+
+/* CARRITO */
+#cart-panel{background:var(--white);border:1px solid var(--sky-light);border-radius:12px;margin:14px 20px 0;padding:16px;display:none}
+#cart-panel.open{display:block}
+.cart-title{font-size:14px;font-weight:600;color:var(--teal);margin-bottom:10px}
+.ci{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bg2);font-size:13px}
+.ci:last-of-type{border:none}
+.ci-right{display:flex;align-items:center;gap:8px}
+.rm{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px}
+.cart-total-row{display:flex;justify-content:space-between;font-weight:600;font-size:15px;padding-top:10px;color:var(--teal);border-top:1px solid var(--bg2);margin-top:4px}
+.mp-btn{width:100%;margin-top:10px;background:#009ee3;color:#fff;border:none;border-radius:8px;padding:11px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.mp-btn:hover{opacity:.9}
+.wsp-btn{width:100%;margin-top:8px;background:#25d366;color:#fff;border:none;border-radius:8px;padding:10px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+
+/* SECCIÓN PRODUCTOS */
+.section{padding:22px 20px}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title{font-size:16px;font-weight:600;color:var(--text)}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.cat{padding:6px 14px;border-radius:999px;border:1px solid var(--pink-light);background:var(--bg2);font-size:12px;color:var(--muted);cursor:pointer;transition:all .15s}
+.cat.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.pcard{background:var(--white);border:1px solid var(--sky-light);border-radius:12px;overflow:hidden;transition:border-color .15s}
+.pcard:hover{border-color:var(--teal-light)}
+.pimg{width:100%;height:130px;object-fit:cover;display:block}
+.pimg-placeholder{width:100%;height:130px;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:12px}
+.pinfo{padding:11px 13px 13px}
+.pname{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.pcat-tag{font-size:10px;color:var(--sky);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+.pdesc{font-size:11px;color:var(--muted);margin-bottom:7px;line-height:1.4}
+.pprice{font-size:16px;font-weight:600;color:var(--teal);margin-bottom:9px}
+.add-btn{width:100%;background:var(--pink);color:#fff;border:none;border-radius:8px;padding:8px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:background .15s}
+.add-btn:hover{background:var(--teal)}
+
+/* AGREGAR PRODUCTO */
+.add-section{padding:22px 20px;background:var(--bg2);border-top:1px solid var(--pink-light)}
+.upload-card{background:var(--white);border:2px dashed var(--pink-light);border-radius:12px;padding:22px;text-align:center;cursor:pointer;transition:border-color .15s}
+.upload-card:hover{border-color:var(--teal)}
+.upload-card input{display:none}
+.upload-p{font-size:12px;color:var(--muted);margin-top:8px}
+.preview-img{width:100%;height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--sky-light);background:var(--white);color:var(--text);font-size:13px;font-family:inherit;outline:none}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--teal)}
+.form-group textarea{resize:vertical;min-height:75px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.submit-btn{width:100%;background:var(--teal);color:#fff;border:none;border-radius:8px;padding:11px;font-size:13px;font-weight:600;cursor:pointer;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:6px}
+.submit-btn:hover{background:var(--teal2)}
+.submit-btn.pink{background:var(--pink)}
+.submit-btn.pink:hover{background:#b03568}
+.success-msg{background:#e1f5ee;color:var(--teal2);border-radius:8px;padding:10px 14px;font-size:13px;margin-top:10px;display:none;border:1px solid var(--teal-light)}
+.success-msg.show{display:block}
+
+/* CONTACTO */
+.contact-section{background:var(--bg2);padding:26px 20px;border-top:1px solid var(--pink-light)}
+.contact-title{font-size:17px;font-weight:600;color:var(--teal);margin-bottom:5px}
+.contact-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.cpills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.cpill{display:flex;align-items:center;gap:7px;background:var(--white);border:1px solid var(--sky-light);border-radius:999px;padding:7px 16px;font-size:13px;color:var(--text)}
+.contact-form-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:12px}
+
+/* FOOTER */
+footer{background:var(--teal2);padding:16px 20px;text-align:center}
+footer p{font-size:12px;color:var(--teal-light)}
+footer a{color:var(--pink-light);text-decoration:none}
+
+/* TOAST */
+#toast{position:fixed;bottom:20px;right:20px;background:var(--teal);color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999}
+#toast.show{opacity:1}
+
+.divider{height:1px;background:var(--pink-light)}
+
+@media(max-width:480px){
+  .form-row{grid-template-columns:1fr}
+  .hero-h1{font-size:24px}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <div class="logo-text">YA<span>CHE</span></div>
+    <div class="logo-sub">hogar &amp; tecnología</div>
+  </div>
+  <div class="nav-right">
+    <a class="nav-link" href="#products-section">Productos</a>
+    <a class="nav-link" href="#contact-section">Contacto</a>
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="ti ti-shopping-cart"></i> Carrito
+      <span class="cart-badge" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Envíos a todo el país</div>
+  <h1 class="hero-h1">Todo para <span>tu hogar</span><br>en un solo lugar</h1>
+  <p class="hero-p">Electrodomésticos, auriculares y productos del hogar con la mejor calidad y precio.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#products-section"><i class="ti ti-tag"></i> Ver productos</a>
+    <a class="btn-outline" href="#contact-section"><i class="ti ti-message"></i> Consultar</a>
+  </div>
+</div>
+
+<div id="cart-panel">
+  <p class="cart-title"><i class="ti ti-shopping-bag"></i> Tu carrito</p>
+  <div id="cart-list"><p style="font-size:13px;color:var(--muted)">Tu carrito está vacío.</p></div>
+  <div class="cart-total-row" id="cart-total-wrap" style="display:none">
+    <span>Total</span><span id="cart-total">$0</span>
+  </div>
+  <button class="mp-btn" id="mp-btn" style="display:none" onclick="window.open('https://www.mercadopago.com.ar','_blank')">
+    <i class="ti ti-credit-card"></i> Pagar con MercadoPago
+  </button>
+  <button class="wsp-btn" id="wsp-btn" style="display:none" onclick="sendPedidoWsp()">
+    <i class="ti ti-brand-whatsapp"></i> Pedir por WhatsApp
+  </button>
+</div>
+
+<div class="divider" style="margin-top:14px"></div>
+
+<div class="section" id="products-section">
+  <div class="section-header">
+    <p class="section-title">Productos</p>
+    <a class="btn-primary" href="#add-section" style="font-size:12px;padding:7px 14px"><i class="ti ti-plus"></i> Agregar producto</a>
+  </div>
+  <div class="cats">
+    <button class="cat on" onclick="filterCat('todos',this)">Todos</button>
+    <button class="cat" onclick="filterCat('electrodomésticos',this)">Electrodomésticos</button>
+    <button class="cat" onclick="filterCat('audio',this)">Audio</button>
+    <button class="cat" onclick="filterCat('hogar',this)">Hogar</button>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+  <p id="empty-msg" style="font-size:13px;color:var(--muted);display:none;margin-top:10px">No hay productos en esta categoría aún.</p>
+</div>
+
+<div class="divider"></div>
+
+<div class="add-section" id="add-section">
+  <p class="section-title" style="margin-bottom:14px"><i class="ti ti-package"></i> Agregar producto</p>
+  <div class="upload-card" onclick="document.getElementById('img-input').click()">
+    <input type="file" id="img-input" accept="image/*" onchange="previewImg(event)">
+    <div id="img-preview-wrap" style="display:none"><img id="img-preview" class="preview-img" src="" alt="preview"></div>
+    <i class="ti ti-photo-up" style="font-size:30px;color:var(--pink)"></i>
+    <p class="upload-p">Subí la foto del producto · <span style="color:var(--teal)">Tocá para elegir</span></p>
+  </div>
+  <div class="form-row" style="margin-top:14px">
+    <div class="form-group"><label>Nombre del producto</label><input type="text" id="new-name" placeholder="Ej: Licuadora Oster"></div>
+    <div class="form-group"><label>Precio ($)</label><input type="number" id="new-price" placeholder="Ej: 35000"></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>Categoría</label>
+      <select id="new-cat">
+        <option value="electrodomésticos">Electrodomésticos</option>
+        <option value="audio">Audio</option>
+        <option value="hogar">Hogar</option>
+        <option value="otros">Otros</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Descripción breve</label><input type="text" id="new-desc" placeholder="Ej: 1000W, 5 velocidades"></div>
+  </div>
+  <button class="submit-btn" onclick="addProduct()"><i class="ti ti-plus"></i> Publicar producto</button>
+  <div class="success-msg" id="product-ok">¡Producto publicado en tu tienda!</div>
+</div>
+
+<div class="divider"></div>
+
+<div class="contact-section" id="contact-section">
+  <p class="contact-title">Contactanos</p>
+  <p class="contact-sub">Respondemos por WhatsApp, email e Instagram</p>
+  <div class="cpills">
+    <div class="cpill"><i class="ti ti-brand-whatsapp" style="font-size:16px;color:#25d366"></i> +54 9 3624 809029</div>
+
+    <div class="cpill"><i class="ti ti-brand-instagram" style="font-size:16px;color:var(--pink)"></i> @yache_95</div>
+  </div>
+  <p class="contact-form-title">Envianos una consulta</p>
+  <div class="form-row">
+    <div class="form-group"><label>Tu nombre</label><input type="text" id="c-name" placeholder="Nombre completo"></div>
+    <div class="form-group"><label>Tu teléfono (opcional)</label><input type="tel" id="c-email" placeholder="Ej: 3624 123456"></div>
+  </div>
+  <div class="form-group"><label>Producto de interés</label><input type="text" id="c-product" placeholder="Ej: auriculares, cafetera..."></div>
+  <div class="form-group"><label>Mensaje</label><textarea id="c-msg" placeholder="Escribí tu consulta..."></textarea></div>
+  <button class="submit-btn pink" onclick="sendContact()"><i class="ti ti-send"></i> Enviar consulta</button>
+  <div class="success-msg" id="contact-ok">¡Consulta enviada! Te respondemos a la brevedad.</div>
+</div>
+
+<footer>
+  <p>© 2025 Yache · Seguinos en <a href="https://instagram.com/yache_95" target="_blank">@yache_95</a> · Corrientes, Argentina</p>
+</footer>
+
+<div id="toast">¡Agregado al carrito!</div>
+
+<script>
+let products=[
+  {id:1,name:'Auriculares Bluetooth',cat:'audio',price:22000,desc:'Sonido HD, 20hs batería',img:null},
+  {id:2,name:'Licuadora 800W',cat:'electrodomésticos',price:35000,desc:'5 velocidades, vaso de vidrio',img:null},
+  {id:3,name:'Plancha de vapor',cat:'electrodomésticos',price:18500,desc:'Cerámica antiadherente',img:null},
+  {id:4,name:'Set organizadores',cat:'hogar',price:9500,desc:'6 piezas, multiuso',img:null},
+];
+let cart=[];
+let nextId=5;
+let currentCat='todos';
+let newImgData=null;
+
+// NÚMERO DE WHATSAPP — reemplazá con el tuyo (sin + ni espacios)
+const WSP_NUMBER = '5493624809029';
+
+function renderProducts(){
+  const grid=document.getElementById('pgrid');
+  const msg=document.getElementById('empty-msg');
+  const filtered=currentCat==='todos'?products:products.filter(p=>p.cat===currentCat);
+  if(!filtered.length){grid.innerHTML='';msg.style.display='block';return;}
+  msg.style.display='none';
+  grid.innerHTML=filtered.map(p=>`
+    <div class="pcard">
+      ${p.img?`<img class="pimg" src="${p.img}" alt="${p.name}">`:`<div class="pimg-placeholder"><i class="ti ti-photo" style="font-size:30px;color:var(--sky-light)"></i><span>${p.cat}</span></div>`}
+      <div class="pinfo">
+        <p class="pname">${p.name}</p>
+        <p class="pcat-tag">${p.cat}</p>
+        ${p.desc?`<p class="pdesc">${p.desc}</p>`:''}
+        <p class="pprice">$${p.price.toLocaleString('es-AR')}</p>
+        <button class="add-btn" onclick="addToCart(${p.id})">
+          <i class="ti ti-shopping-cart-plus"></i> Agregar al carrito
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+function filterCat(cat,btn){
+  currentCat=cat;
+  document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderProducts();
+}
+
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty++;else cart.push({...p,qty:1});
+  updateCart();showToast();
+  document.getElementById('cart-panel').classList.add('open');
+  document.getElementById('cart-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCart();}
+
+function updateCart(){
+  document.getElementById('cart-count').textContent=cart.reduce((s,x)=>s+x.qty,0);
+  const list=document.getElementById('cart-list');
+  const tw=document.getElementById('cart-total-wrap');
+  const mp=document.getElementById('mp-btn');
+  const wp=document.getElementById('wsp-btn');
+  if(!cart.length){
+    list.innerHTML='<p style="font-size:13px;color:var(--muted)">Tu carrito está vacío.</p>';
+    tw.style.display='none';mp.style.display='none';wp.style.display='none';return;
+  }
+  list.innerHTML=cart.map(i=>`
+    <div class="ci">
+      <span>${i.name} <span style="color:var(--muted)">x${i.qty}</span></span>
+      <div class="ci-right">
+        <span style="font-weight:600;color:var(--teal)">$${(i.price*i.qty).toLocaleString('es-AR')}</span>
+        <button class="rm" onclick="removeFromCart(${i.id})" aria-label="Quitar"><i class="ti ti-x"></i></button>
+      </div>
+    </div>`).join('');
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  document.getElementById('cart-total').textContent='$'+total.toLocaleString('es-AR');
+  tw.style.display='flex';mp.style.display='flex';wp.style.display='flex';
+}
+
+function toggleCart(){
+  document.getElementById('cart-panel').classList.toggle('open');
+  updateCart();
+}
+
+function sendPedidoWsp(){
+  const lines=cart.map(x=>`- ${x.name} x${x.qty}: $${(x.price*x.qty).toLocaleString('es-AR')}`).join('%0A');
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const msg=`Hola Yache! Quiero hacer el siguiente pedido:%0A${lines}%0ATotal: $${total.toLocaleString('es-AR')}`;
+  window.open(`https://wa.me/${WSP_NUMBER}?text=${msg}`,'_blank');
+}
+
+function previewImg(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    newImgData=ev.target.result;
+    document.getElementById('img-preview').src=newImgData;
+    document.getElementById('img-preview-wrap').style.display='block';
+  };
+  r.readAsDataURL(file);
+}
+
+function addProduct(){
+  const name=document.getElementById('new-name').value.trim();
+  const price=parseInt(document.getElementById('new-price').value);
+  const cat=document.getElementById('new-cat').value;
+  const desc=document.getElementById('new-desc').value.trim();
+  if(!name||!price){alert('Completá al menos el nombre y precio.');return;}
+  products.push({id:nextId++,name,cat,price,desc,img:newImgData});
+  newImgData=null;
+  ['new-name','new-price','new-desc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('img-preview-wrap').style.display='none';
+  const ok=document.getElementById('product-ok');
+  ok.classList.add('show');setTimeout(()=>ok.classList.remove('show'),3000);
+  renderProducts();
+}
+
+function sendContact(){
+  const name=document.getElementById('c-name').value.trim();
+  const email=document.getElementById('c-email').value.trim();
+  const msg=document.getElementById('c-msg').value.trim();
+  if(!name||!email||!msg){alert('Completá todos los campos.');return;}
+  // Para enviar emails reales, conectá con Formspree: https://formspree.io
+  ['c-name','c-email','c-product','c-msg'].forEach(id=>document.getElementById(id).value='');
+  const ok=document.getElementById('contact-ok');
+  ok.classList.add('show');setTimeout(()=>ok.classList.remove('show'),4000);
+}
+
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+renderProducts();updateCart();
+</script>
+</body>
+</html>
